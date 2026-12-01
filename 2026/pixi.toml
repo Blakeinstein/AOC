@@ -9,6 +9,7 @@ version = "0.1.0"
 new = { cmd = "bash scripts/aoc.sh new", description = "Create days/dayDD.mojo from the template and fetch input" }
 day = { cmd = "bash scripts/aoc.sh run", description = "Run a day: pixi run day 3 [-p 1|2] [-e [N]] [-i FILE]" }
 build-day = { cmd = "bash scripts/aoc.sh build", description = "Compile an optimized binary for a day into build/" }
+example = { cmd = "bash scripts/aoc.sh example", description = "Extract a puzzle's example input with aichat: pixi run example 3 [N]" }
 util = { cmd = "bash scripts/aoc.sh util", description = "Create aoc/<name>.mojo for shared helpers, re-exported from the aoc package" }
 all = { cmd = "bash scripts/aoc.sh all", description = "Run every day" }
 

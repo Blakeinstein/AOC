@@ -1,0 +1,21 @@
+// Folder-specific settings
+//
+// For a full list of overridable settings, and general information on folder-specific settings,
+// see the documentation: https://zed.dev/docs/configuring-zed#settings-files
+{
+  "lsp": {
+    "mojo-lsp-server": {
+      "binary": {
+        "path": ".pixi/envs/default/bin/mojo-lsp-server",
+        // -I adds the repo root to the import path so `from aoc import *` resolves;
+        // MODULAR_HOME points the server at the pixi env's Mojo stdlib (std.mojoc)
+        "arguments": ["-I", "."],
+        "env": {
+          "MODULAR_HOME": ".pixi/envs/default/share/max"
+        }
+      },
+      "initialization_options": {},
+      "settings": {}
+    }
+  }
+}

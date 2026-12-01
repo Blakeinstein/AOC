@@ -6,14 +6,17 @@ Everything runs through [pixi](https://pixi.sh) (Mojo 1.2 from the Modular chann
 ## Daily workflow
 
 ```sh
-pixi run new 3              # days/day03.mojo from templates/day.mojo, empty example file, fetch input
+pixi run new 3              # days/day03.mojo from the template, fetch input, extract the example
 pixi run cli view -d 3      # read the puzzle in the terminal
-# paste the example into input/day03.example.txt
+pixi run example 3 [N]      # (re)extract example N via aichat into input/day03.example[N].txt
 pixi run day 3 -e           # run both parts on the example
 pixi run day 3              # run on the real input (input/day03.txt)
 pixi run day 3 -p 2         # just part 2
 pixi run cli submit 1234 -d 3   # submit (part auto-detected)
 ```
+
+`example` sends the puzzle HTML to `aichat` (default model from its config; override with
+`$AOC_AICHAT_MODEL`). Check the result against the page, since an LLM can get it wrong.
 
 Other runner flags: `-e N` uses `input/day03.exampleN.txt`, `-i FILE` uses any file.
 `pixi run build-day 3` compiles an optimized binary to `build/day03`; `pixi run all` runs every day.

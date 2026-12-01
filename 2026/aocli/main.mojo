@@ -38,7 +38,7 @@ comptime HELP = """\x1b[1;93maocli\x1b[0m - Advent of Code from your terminal (M
 
 \x1b[1mCOMMANDS\x1b[0m
   get                  Download your puzzle input       [-o FILE] (default input/dayDD.txt or input.txt)
-  view                 Show the puzzle text             [--no-pager] [-f saved_page.html]
+  view                 Show the puzzle text             [--no-pager] [--raw] [-f saved_page.html]
   submit <answer>      Submit an answer                 [-p 1|2] (part is auto-detected)
   reload               Re-download page + input, ignoring the cache
   user                 Stars per year for your account  [--clear wipes the local cache]
@@ -70,6 +70,7 @@ struct Opts(Movable):
     var board: String
     var file: String
     var pager: Bool
+    var raw: Bool
     var clear: Bool
 
     def __init__(out self):
@@ -83,6 +84,7 @@ struct Opts(Movable):
         self.board = ""
         self.file = ""
         self.pager = True
+        self.raw = False
         self.clear = False
 
 
@@ -123,6 +125,8 @@ def parse_args() raises -> Opts:
         elif a == "-f" or a == "--file":
             i += 1
             o.file = _value(args, a, i)
+        elif a == "--raw":
+            o.raw = True
         elif a == "--no-pager":
             o.pager = False
         elif a == "--clear":
@@ -274,6 +278,13 @@ def cmd_view(o: Opts, force: Bool = False) raises:
     var tok = load_token()[0]
     var yd = resolve(o, True)
     var html = fetch_page(Cache(tok), tok, yd[0], yd[1], force)
+    if o.raw:
+        var start = html.find("<article")
+        var end = html.rfind("</article>")
+        if start < 0 or end < 0:
+            raise Error("no puzzle text found on the page")
+        print(html[byte = start : end + 10])
+        return
     var body = render_puzzle(html, terminal_width())
     var url = String("https://adventofcode.com/", yd[0], "/day/", yd[1])
     page(body + DIM + url + RESET, o.pager)
