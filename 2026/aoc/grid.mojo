@@ -60,7 +60,7 @@ struct Grid(Copyable, Writable):
         self.height = height
         self.cells = List[UInt8](length=width * height, fill=fill)
 
-    def __init__(out self, text: StringSlice):
+    def __init__(out self, text: StringSpan):
         self.cells = List[UInt8]()
         self.width = 0
         self.height = 0

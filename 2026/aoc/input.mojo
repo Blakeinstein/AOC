@@ -1,7 +1,7 @@
 from std.pathlib import Path
 
 
-def ints_in(s: StringSlice) raises -> List[Int]:
+def ints_in(s: StringSpan) raises -> List[Int]:
     var out = List[Int]()
     var b = s.as_bytes()
     var n = len(b)

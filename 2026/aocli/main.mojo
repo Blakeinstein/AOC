@@ -281,9 +281,9 @@ def cmd_view(o: Opts, force: Bool = False) raises:
     if o.raw:
         var start = html.find("<article")
         var end = html.rfind("</article>")
-        if start < 0 or end < 0:
+        if start is None or end is None:
             raise Error("no puzzle text found on the page")
-        print(html[byte = start : end + 10])
+        print(html[byte = start[] : end[] + 10])
         return
     var body = render_puzzle(html, terminal_width())
     var url = String("https://adventofcode.com/", yd[0], "/day/", yd[1])
@@ -299,12 +299,12 @@ def cmd_reload(o: Opts) raises:
     info("Reloaded ", puzzle_title(html), " (", String(len(known_answers(html))), "/2 stars)")
 
 
-def _parse_wait(msg: String) -> Int:
+def _parse_wait(msg: String) raises -> Int:
     var i = msg.find("You have ")
-    if i >= 0 and "left to wait" in msg:
+    if i is not None and "left to wait" in msg:
         var secs = 0
         var num = 0
-        for c in msg[byte = i + 9 :].as_bytes():
+        for c in msg[byte = i[] + 9 :].as_bytes():
             if c >= UInt8(ord("0")) and c <= UInt8(ord("9")):
                 num = num * 10 + Int(c - UInt8(ord("0")))
             elif c == UInt8(ord("m")):
@@ -317,8 +317,8 @@ def _parse_wait(msg: String) -> Int:
                 break
         return secs
     var w = msg.find("wait ")
-    if w >= 0:
-        var rest = String(msg[byte = w + 5 :])
+    if w is not None:
+        var rest = String(msg[byte = w[] + 5 :])
         if rest.startswith("one minute"):
             return 60
         var n = _digits_after(rest, "")
@@ -402,12 +402,12 @@ def cmd_submit(o: Opts) raises:
     var msg = String(text_of(tokenize(r.body), "article").strip())
     var short = msg
     var cut = short.find("[Return to")
-    if cut >= 0:
-        var head = String(short[byte=:cut].strip())
+    if cut is not None:
+        var head = String(short[byte=:cut[]].strip())
         short = head^
     var cut2 = short.find(" If you're stuck")
-    if cut2 >= 0:
-        var head2 = String(short[byte=:cut2].strip())
+    if cut2 is not None:
+        var head2 = String(short[byte=:cut2[]].strip())
         short = head2^
 
     var result: String
@@ -610,8 +610,8 @@ def cmd_new(o: Opts) raises:
         raise Error(out + " already exists")
     var text = Path(base).read_text().replace("{{DAY}}", String(yd[1])).replace("{{YEAR}}", String(yd[0]))
     var slash = out.rfind("/")
-    if slash > 0:
-        makedirs(out[byte=:slash], exist_ok=True)
+    if slash is not None and slash[] > 0:
+        makedirs(out[byte=:slash[]], exist_ok=True)
     Path(out).write_text(text)
     info("Copied ", base, " to ", out)
 

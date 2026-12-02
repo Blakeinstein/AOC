@@ -35,7 +35,7 @@ def fatal(msg: String):
     exit(1)
 
 
-def visible_width(s: StringSlice) -> Int:
+def visible_width(s: StringSpan) -> Int:
     var n = 0
     var in_esc = False
     for c in s.codepoints():

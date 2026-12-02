@@ -29,7 +29,7 @@ def _is_space(c: UInt8) -> Bool:
     return c == 32 or c == 9 or c == 10 or c == 13
 
 
-def _lower(s: StringSlice) -> String:
+def _lower(s: StringSpan) -> String:
     return String(s).lower()
 
 
@@ -66,19 +66,19 @@ def _entity(ent: String) -> String:
     return ""
 
 
-def decode_entities(s: StringSlice) -> String:
+def decode_entities(s: StringSpan) -> String:
     if "&" not in s:
         return String(s)
     var src = String(s)
     var out = String()
     var pos = 0
     while True:
-        var amp = src.find("&", pos)
+        var amp = src.find("&", pos).or_else(-1)
         if amp < 0:
             out += src[byte=pos:]
             break
         out += src[byte=pos:amp]
-        var semi = src.find(";", amp)
+        var semi = src.find(";", amp).or_else(-1)
         var rep = String()
         if semi > 0 and semi - amp <= 10:
             rep = _entity(String(src[byte = amp + 1 : semi]))
@@ -91,12 +91,12 @@ def decode_entities(s: StringSlice) -> String:
     return out^
 
 
-def _attr(tag: StringSlice, name: String) -> String:
+def _attr(tag: StringSpan, name: String) -> String:
     var lower = _lower(tag)
     var key = name + "="
-    var i = lower.find(key)
+    var i = lower.find(key).or_else(-1)
     while i > 0 and not _is_space(lower.as_bytes()[i - 1]):
-        i = lower.find(key, i + 1)
+        i = lower.find(key, i + 1).or_else(-1)
     if i < 0:
         return ""
     var j = i + key.byte_length()
@@ -128,7 +128,7 @@ def tokenize(html: String) -> List[Tok]:
         if i > text_start:
             toks.append(Tok(TEXT, "", "", decode_entities(html[byte=text_start:i])))
         if html[byte = i : min(i + 4, n)] == "<!--":
-            var end = html.find("-->", i + 4)
+            var end = html.find("-->", i + 4).or_else(-1)
             i = n if end < 0 else end + 3
             text_start = i
             continue
@@ -161,7 +161,7 @@ def tokenize(html: String) -> List[Tok]:
             continue
         toks.append(Tok(OPEN, name, _attr(raw, "class"), _attr(raw, "href")))
         if name == "script" or name == "style":
-            var end = html.find("</" + name, i)
+            var end = html.find("</" + name, i).or_else(-1)
             i = n if end < 0 else end
             text_start = i
     if text_start < n:
