@@ -58,8 +58,8 @@ util)
     file="aoc/$name.mojo"
     if [[ -e "$file" ]]; then echo "$file already exists" >&2; exit 1; fi
     printf 'def %s_placeholder() -> Int:\n    return 0\n' "$name" > "$file"
-    echo "from .$name import *" >> aoc/__init__.mojo
-    echo "created $file (exported via 'from aoc import *')"
+    printf 'from .%s import %s_placeholder\n' "$name" "$name" >> aoc/__init__.mojo
+    echo "created $file (exported as ${name}_placeholder from the aoc package)"
     ;;
 all)
     shopt -s nullglob

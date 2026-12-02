@@ -1,4 +1,4 @@
-from aoc import *
+from aoc import Input, run
 
 def getCountSet(input: Input, out vals: List[Tuple[Int, Int]]) raises :
     var countSet = Dict[Int, Int]()

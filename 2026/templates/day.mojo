@@ -1,4 +1,4 @@
-from aoc import *
+from aoc import Input, run
 
 
 def part1(input: Input) raises -> String:

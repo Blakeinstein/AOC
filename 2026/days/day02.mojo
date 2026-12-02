@@ -1,4 +1,4 @@
-from aoc import *
+from aoc import Input, run
 
 # comptime idxMap = Dict()
 
@@ -27,9 +27,9 @@ def calcTotalDistance(ins: String) raises -> Int:
 
     var curr = 0
 
-    var idxMap = materialize[idxMap]()
+    var im = materialize[idxMap]()
     for n in ins:
-        var nx = idxMap[String(n)]
+        var nx = im[String(n)]
         total += calcSteps(curr, nx)
         curr = nx
 
@@ -50,7 +50,7 @@ def part2(input: Input) raises -> String:
     var total = 0
     var last = 0
 
-    var idxMap = materialize[idxMap]()
+    var im = materialize[idxMap]()
     # We start from red so count rotations on red first
     if countSet['r'] > 0:
         total += countSet['r'] * 6
@@ -61,7 +61,7 @@ def part2(input: Input) raises -> String:
         if count <= 0:
             # If none exist skip and try next
             continue
-        var nx = idxMap[s]
+        var nx = im[s]
         # Steps to get to next char + number of rotations on same char
         total += calcSteps(last, nx) + ((count - 1) * 6)
         last = nx
