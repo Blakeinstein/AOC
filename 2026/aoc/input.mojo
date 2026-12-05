@@ -43,6 +43,12 @@ struct Input(Movable):
             out.append(String(line))
         return out^
 
+    def words(self) -> List[String]:
+        var out = List[String]()
+        for word in self.text.split(" "):
+            out.append(String(word))
+        return out^
+
     def blocks(self) raises -> List[String]:
         var out = List[String]()
         for blk in self.text.split("\n\n"):
