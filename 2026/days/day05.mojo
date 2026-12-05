@@ -149,18 +149,19 @@ def part2(input: Input) raises -> String:
     var ins = parseInput(input.words())
     var total = 0
 
+    var stk = List[Int]()
     var visited = Set[Int]()
-    for target in range(1, 10000):
-        if target in visited:
-            continue
-        var curr = 0
-        for _ in range(300000):
-            var i = random.random_ui64(0, UInt64(len(ins) - 1))
-            curr = applyOp(ins[i], curr)
-            visited.add(curr)
 
-            if curr == target:
-                break
+    stk.append(0)
+    while len(stk) > 0:
+        var nx = stk.pop()
+
+        for i in range(len(ins)):
+            var nxt = applyOp(ins[i], nx)
+            if nxt in visited:
+                continue
+            visited.add(nxt)
+            stk.append(nxt)
 
     for num in visited:
         total += num
