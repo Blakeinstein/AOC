@@ -1,6 +1,8 @@
 from aoc import Input, run, ints_in
 
 from std.collections import Set, Deque
+from std.math import sqrt
+from std.python import Python
 
 comptime Grid = Dict[Int, Set[Int]]
 
@@ -73,7 +75,7 @@ def part1(input: Input) raises -> String:
 
 comptime ExCord1 = (11,20)
 comptime ExCord2 = (10,22)
-comptime ExCord3 = (12,22)
+comptime ExCord3 = (12,20)
 
 comptime RlCord1 = (47,30)
 comptime RlCord2 = (29,59)
@@ -85,28 +87,50 @@ comptime RlRef = 2026
 comptime ExVerts = [ExCord1, ExCord2, ExCord3]
 comptime RlVerts = [RlCord1, RlCord2, RlCord3]
 
-def calcPoint(triangle: Array[Tuple[Int, Int], 3], distances: Array[Int, 3]) -> Tuple[Int, Int]:
-    var x1, y1 = triangle[0]
-    var x2, y2 = triangle[1]
-    var x3, y3 = triangle[2]
+def localPos(dA: Dict[Int, Int], dB: Dict[Int, Int], node: Int, n: Int) raises -> Tuple[Int, Int]:
+    var r = (dA[node] + dB[node] - (n - 1)) // 2
+    var c = (dA[node] - dB[node] + (n - 1)) // 2
+    return (r, c)
 
-    var r1 = distances[0]
-    var r2 = distances[1]
-    var r3 = distances[2]
 
-    print(triangle, distances)
+def orient(p: Tuple[Int, Int], o: Int) -> Tuple[Int, Int]:
+    var u = p[0]
+    var v = p[1]
+    if o & 1 == 1:
+        u, v = v, u
+    if o & 2 == 2:
+        u = -u
+    if o & 4 == 4:
+        v = -v
+    return (u, v)
 
-    var a = 2*(x2 - x1)
-    var b = 2*(y2 - y1)
-    var c = r1^2 - r2^2 - x1^2 + x2^2 - y1^2 + y2^2
-    var d = 2*(x3 - x2)
-    var e = 2*(y3 - y2)
-    var f = r2^2 - r3^2 - x2^2 + x3^2 - y2^2 + y3^2
 
-    var x = (c*e - f*b)/(a*e - b*d)
-    var y = (a*f - c*d)/(a*e - b*d)
+def findTargetNodePos(grid: Grid, known: Array[Tuple[Int, Int], 3], target: Int) raises -> Tuple[Int, Int]:
+    var n = sqrt(len(grid))
+    var corners = findCorners(grid)
+    var a = corners[0]
+    var dA = bfs(grid, a)
+    var b = -1
+    for c in corners[1:]:
+        if dA[c] == n - 1:
+            b = c
+            break
+    var dB = bfs(grid, b)
 
-    return (x, y)
+    var l1 = localPos(dA, dB, 1, n)
+    for o in range(8):
+        var o1 = orient(l1, o)
+        var tx = known[0][0] - o1[0]
+        var ty = known[0][1] - o1[1]
+        for i in range(1, 3):
+            var oi = orient(localPos(dA, dB, i + 1, n), o)
+            if oi[0] + tx != known[i][0] or oi[1] + ty != known[i][1]:
+                break
+        else:
+            var ot = orient(localPos(dA, dB, target, n), o)
+            return (ot[0] + tx, ot[1] + ty)
+
+    raise Error("no orientation matches the known anchors")
 
 
 def part2(input: Input) raises -> String:
@@ -117,20 +141,8 @@ def part2(input: Input) raises -> String:
         p = RlRef
         verts = materialize[RlVerts]()
 
-    var distances = [
-        bfs(grid, 1),
-        bfs(grid, 2),
-        bfs(grid, 3)
-    ]
-
-    var refDistances = [
-        distances[0][p],
-        distances[1][p],
-        distances[2][p]
-    ]
-
-    var cords = calcPoint(verts, refDistances)
-    return String(cords)
+    var coords = findTargetNodePos(grid, verts, p)
+    return "{0},{1}".format(coords[0], coords[1])
 
 
 def main() raises:
