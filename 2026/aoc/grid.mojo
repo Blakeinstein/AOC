@@ -9,8 +9,17 @@ struct Point(Copyable, Equatable, Hashable, ImplicitlyCopyable, Writable):
     def __sub__(self, o: Point) -> Point:
         return Point(self.x - o.x, self.y - o.y)
 
+    def __neg__(self) -> Point:
+        return Point(-self.x, -self.y)
+
     def __mul__(self, k: Int) -> Point:
         return Point(self.x * k, self.y * k)
+
+    def __floordiv__(self, k: Int) -> Point:
+        return Point(self.x // k, self.y // k)
+
+    def __str__(self) -> String:
+        return String(t"{self.x},{self.y}")
 
     def manhattan(self, o: Point) -> Int:
         return abs(self.x - o.x) + abs(self.y - o.y)
