@@ -118,9 +118,39 @@ struct Grid(Copyable, Writable):
                 out.append(Point(x, y))
         return out^
 
+    def entries(ref self) -> GridEntries[origin_of(self)]:
+        return GridEntries(self)
+
     def write_to(self, mut w: Some[Writer]):
         for y in range(self.height):
             for x in range(self.width):
                 w.write(chr(Int(self.cells[y * self.width + x])))
             if y + 1 < self.height:
                 w.write("\n")
+
+
+struct GridEntries[origin: Origin[mut=False]](Copyable, Iterable, Iterator):
+    """Lazily yields (Point, UInt8) for every cell in row-major order."""
+
+    comptime Element = Tuple[Point, UInt8]
+    comptime IteratorType[
+        iterable_mut: Bool, //, iterable_origin: Origin[mut=iterable_mut]
+    ]: Iterator = Self
+
+    var grid: Pointer[Grid, Self.origin]
+    var idx: Int
+
+    def __init__(out self, ref [Self.origin] grid: Grid):
+        self.grid = Pointer(to=grid)
+        self.idx = 0
+
+    def __iter__(ref self) -> Self.IteratorType[origin_of(self)]:
+        return self.copy()
+
+    def __next__(mut self) raises StopIteration -> Self.Element:
+        ref g = self.grid[]
+        if self.idx >= len(g.cells):
+            raise StopIteration()
+        var i = self.idx
+        self.idx += 1
+        return (Point(i % g.width, i // g.width), g.cells[i])

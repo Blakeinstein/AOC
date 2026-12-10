@@ -29,11 +29,11 @@ new)
     ;;
 run)
     dd=$(pad "${1:-}"); shift
-    exec mojo run -I . "days/day$dd.mojo" "$@"
+    exec mojo run -debug-level=line-tables -I . "days/day$dd.mojo" "$@"
     ;;
 build)
     dd=$(pad "${1:-}"); mkdir -p build
-    mojo build -I . "days/day$dd.mojo" -o "build/day$dd"
+    mojo build -debug-level=line-tables -I . "days/day$dd.mojo" -o "build/day$dd"
     echo "built build/day$dd (run it from $(pwd))"
     ;;
 example)
