@@ -17,7 +17,8 @@ comptime _RED = "\x1b[31m"
 def zpad(n: Int, width: Int) -> String:
     var s = String(n)
     while s.byte_length() < width:
-        s = "0" + s
+        var padded = "0" + s
+        s = padded^
     return s^
 
 
