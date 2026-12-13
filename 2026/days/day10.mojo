@@ -5,8 +5,6 @@ from std.collections.binary_heap import BinaryHeap
 comptime Path = UInt8(ord("."))
 comptime Crystal = UInt8(ord("#"))
 
-# One multi-source level-BFS, same frontier logic as the old part-1 search.
-# dist[i] = steps from the nearest source to cell i, or INF if unreachable.
 def bfsFrom(grid: Grid, sources: List[Point]) -> List[Int]:
     var inf = len(grid.cells) + 1
     var dist = List[Int](length=len(grid.cells), fill=inf)
