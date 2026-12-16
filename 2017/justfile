@@ -1,0 +1,40 @@
+# Advent of Code 2017 - task runner (calls scripts/aoc.sh, which drives the system `roc`)
+
+default:
+    @just --list
+
+# Create days/dayDD.roc from the template, fetch input, extract the example
+new day:
+    bash scripts/aoc.sh new {{day}}
+
+# Run a day: just day 3 [-p 1|2] [-e [N]] [-i FILE]
+day day *args:
+    bash scripts/aoc.sh run {{day}} {{args}}
+
+# Compile an optimized binary for a day into build/
+build-day day:
+    bash scripts/aoc.sh build {{day}}
+
+# Download a day's input and extract its example
+get day:
+    bash scripts/aoc.sh get {{day}}
+
+# (Re)extract a day's example input via aichat: just example 3 [N]
+example day n="":
+    bash scripts/aoc.sh example {{day}} {{n}}
+
+# Read the puzzle in the terminal
+view day:
+    bash scripts/aoc.sh view {{day}}
+
+# Submit: just submit 3 1 1234
+submit day part answer:
+    bash scripts/aoc.sh submit {{day}} {{part}} {{answer}}
+
+# Add a placeholder helper to aoc/Aoc.roc, exported from the module
+util name:
+    bash scripts/aoc.sh util {{name}}
+
+# Run every day
+all *args:
+    bash scripts/aoc.sh all {{args}}
