@@ -1,0 +1,18 @@
+// Folder-specific settings
+//
+// The Zed roc extension launches the `roc` CLI with an `experimental-lsp`
+// subcommand that the installed nightly (d73ea109, Sep 2025) doesn't have,
+// so we point it at the matching roc_language_server binary instead.
+// It speaks plain LSP over stdio and takes no arguments.
+{
+  "lsp": {
+    "roc": {
+      "binary": {
+        "path": "/usr/bin/roc_language_server",
+        "arguments": []
+      },
+      "initialization_options": {},
+      "settings": {}
+    }
+  }
+}
